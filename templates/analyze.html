@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+{% block title %}Solution Analysis | AI INNOVATE{% endblock %}
+
+{% block content %}
+
+<!-- Problem Details -->
+<section class="pagehero wrap">
+
+    <div class="eyebrow">
+        {{ problem.category }} · SHARED BY {{ problem.author }}
+    </div>
+
+    <h1>{{ problem.title }}</h1>
+
+    <p>{{ problem.description }}</p>
+
+</section>
+
+
+<!-- AI Solution and Community Feedback Form -->
+<section class="wrap analysis-layout">
+
+    <!-- AI Generated Solution -->
+    <article class="panel">
+
+        <div class="panel-head">
+
+            <div>
+                <div class="eyebrow">AI POWERED ANALYSIS</div>
+                <h2>Solution Explorer</h2>
+            </div>
+
+            <span class="tag">{{ source }}</span>
+
+        </div>
+
+        <div class="solution">
+            {{ solution }}
+        </div>
+
+    </article>
+
+
+    <!-- Feedback Form -->
+    <aside class="panel feedback-panel">
+
+        <div class="eyebrow">COMMUNITY INPUT</div>
+
+        <h2>Improve this idea.</h2>
+
+        <p>
+            Have a useful suggestion or a new idea?
+            Share your feedback to help improve the AI solution.
+        </p>
+
+        <form
+            method="post"
+            action="{{ url_for('add_feedback', problem_id=problem.id) }}"
+        >
+
+            <input
+                type="hidden"
+                name="language"
+                value="{{ language }}"
+            >
+
+            <textarea
+                name="message"
+                rows="5"
+                maxlength="1000"
+                required
+                placeholder="Share your suggestion, improvement or question..."
+            ></textarea>
+
+            <button type="submit" class="btn primary">
+                Share Feedback
+            </button>
+
+        </form>
+
+        <p class="muted">
+            Your feedback is saved and included in the next AI analysis.
+        </p>
+
+    </aside>
+
+</section>
+
+
+<!-- Community Feedback List -->
+<section class="wrap feedback-list">
+
+    <div class="eyebrow">COMMUNITY DISCUSSION</div>
+
+    <h2>Feedback & Suggestions</h2>
+
+    <p class="muted">
+        Ideas shared by community members to improve this solution.
+    </p>
+
+    {% for f in feedback %}
+
+        <div class="feedback-item">
+
+            <div class="feedback-header">
+
+                <b>{{ f.author }}</b>
+
+                <small>{{ f.created_at }}</small>
+
+            </div>
+
+            <p>{{ f.message }}</p>
+
+        </div>
+
+    {% else %}
+
+        <p class="muted">
+            No feedback yet. Be the first to improve this idea.
+        </p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

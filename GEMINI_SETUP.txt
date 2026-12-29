@@ -1,0 +1,20 @@
+AI INNOVATE — GEMINI AI SETUP (ONE-TIME)
+
+The ZIP includes the Gemini integration code. You must add your own API key:
+the key is private and cannot be pre-filled by someone else.
+
+1. Open Google AI Studio: https://aistudio.google.com/
+2. Sign in and create a Gemini API key.
+3. Copy ".env.example" and name the copy exactly ".env".
+4. Open .env and replace the GEMINI_API_KEY value with your own key.
+   Keep this key private. Never paste it into public GitHub code or share it.
+5. Run in the project terminal:
+      pip install -r requirements.txt
+      python app.py
+6. Open http://127.0.0.1:5000 and submit a problem.
+   A successful AI response is labelled "Gemini AI analysis".
+
+Without a key, the site still runs but shows general starter guidance.
+If Gemini is unavailable or usage quota is reached, a fallback message appears.
+Google controls API access, model availability and usage limits, which may change.
+Never upload your .env file to GitHub.
